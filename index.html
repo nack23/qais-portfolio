@@ -21,30 +21,73 @@ body{
 }
 
 /* NAVBAR */
+/* 🔥 PREMIUM NAVBAR */
 nav{
  position:fixed;
  width:100%;
  top:0;
- backdrop-filter:blur(10px);
- background:rgba(79,70,229,0.7);
- padding:15px 50px;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ padding:15px 60px;
  z-index:1000;
+
+ background:rgba(15,23,42,0.6);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid rgba(255,255,255,0.1);
+ transition:0.3s;
 }
 
-nav ul{
- display:flex;
- gap:25px;
- list-style:none;
-}
-
-nav a{
- color:white;
+/* Logo */
+.logo-link{
+ font-size:22px;
+ font-weight:bold;
+ background:linear-gradient(45deg,#06b6d4,#6366f1);
+ -webkit-background-clip:text;
+ color:transparent;
  text-decoration:none;
 }
 
+/* Nav Links */
+nav ul{
+ display:flex;
+ gap:30px;
+ list-style:none;
+}
+
+nav ul li a{
+ color:#e2e8f0;
+ text-decoration:none;
+ font-size:16px;
+ position:relative;
+ transition:0.3s;
+}
+
+/* Hover underline animation */
+nav ul li a::after{
+ content:'';
+ position:absolute;
+ left:0;
+ bottom:-5px;
+ width:0%;
+ height:2px;
+ background:linear-gradient(45deg,#06b6d4,#6366f1);
+ transition:0.3s;
+}
+
+nav ul li a:hover{
+ color:white;
+}
+
+nav ul li a:hover::after{
+ width:100%;
+}
+
+/* Scroll Shadow Effect */
+nav.scrolled{
+ background:rgba(15,23,42,0.9);
+ box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
 /* HERO */
 .hero{
  height:100vh;
@@ -291,11 +334,88 @@ footer{
  border-top:1px solid rgba(255,255,255,0.1);
  margin-top:40px;
 }
+/* SKILLS */
+.skills{
+ padding:80px 40px;
+ background:#0b1220;
+}
+
+.skills h2{
+ text-align:center;
+ font-size:40px;
+ margin-bottom:50px;
+}
+
+.skills-container{
+ max-width:1100px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+ gap:25px;
+}
+
+.skill-card{
+ background:rgba(255,255,255,0.05);
+ padding:25px;
+ border-radius:15px;
+ backdrop-filter:blur(10px);
+ transition:0.4s;
+}
+
+.skill-card:hover{
+ transform:translateY(-8px);
+}
+
+.skill-card h3{
+ color:#06b6d4;
+ margin-bottom:15px;
+}
+
+.skill-card p{
+ color:#cbd5e1;
+ line-height:1.6;
+}
 
 /* MOBILE */
 @media(max-width:768px){
  .hero h1{ font-size:40px; }
  .hero p{ font-size:18px; }
+}
+
+/* Burger Icon */
+.menu-toggle{
+ display:none;
+ font-size:28px;
+ cursor:pointer;
+}
+
+/* Mobile Navbar */
+@media(max-width:768px){
+
+ nav{
+  padding:15px 20px;
+ }
+
+ .menu-toggle{
+  display:block;
+ }
+
+ nav ul{
+  position:absolute;
+  top:70px;
+  left:0;
+  width:100%;
+  background:rgba(15,23,42,0.95);
+  flex-direction:column;
+  align-items:center;
+  gap:20px;
+  padding:20px 0;
+  display:none;
+ }
+
+ nav ul.active{
+  display:flex;
+ }
 }
 
 </style>
@@ -308,10 +428,11 @@ footer{
  <h2>
  <a href="#" class="logo-link">Qais Portfolio</a>
 </h2>
-
- <ul>
+<div class="menu-toggle" id="menu-toggle" onclick="toggleMenu()">☰</div>
+ <ul id="nav-links">
   
   <li><a href="#about">About</a></li>
+  <li><a href="#skills">Skills</a></li>
   <li><a href="#projects">Projects</a></li>
   <li><a href="#contact">Contact</a></li>
   
@@ -326,8 +447,10 @@ footer{
  <canvas id="particles"></canvas>
 
  <div class="hero-content">
-  <h1>Hello, I'm Qais</h1>
-  <p>Full Stack Developer | Backend & API Architect | AI Enthusiast</p>
+  <h1>Hello, I'm Qais Alam</h1>
+  <p>Full Stack Developer | Backend & API Architect | IIT Delhi</p>
+  <h3>Software Developer with B.Tech & M.Tech from IIT Delhi, building scalable web applications and real-time systems.</h3>
+  <br>
   <button onclick="document.getElementById('about').scrollIntoView()">
    Explore More
   </button>
@@ -336,7 +459,6 @@ footer{
 </section>
 
 <!-- ABOUT -->
-<!-- ABOUT -->
 <section class="about" id="about">
 
  <div class="about-container">
@@ -344,20 +466,26 @@ footer{
   <div class="about-left">
    <h2>About Me</h2>
 
-   <p>
-   I am a Full Stack Developer specializing in backend development,
-   secure authentication systems, and scalable web applications.
-   </p>
+   
 
    <p>
-   I enjoy building production-ready REST APIs, real-time applications,
-   and AI-powered intelligent systems.
+   I specialize in full-stack development using the MERN 
+   stack (MongoDB, Express.js, React.js, Node.js) and 
+   have experience designing secure REST APIs with 
+   JWT 
+   authentication and optimized database handling.
    </p>
+   <p>I enjoy solving complex problems, developing 
+    efficient backend systems, and creating user-friendly
+    interfaces. Along with development, I have strong 
+    analytical skills supported by achievements like 
+    JEE Main 99.27 percentile and GATE qualification.</p>
 
    <p>
    Strong foundation in Data Structures, system design, and modern
    full-stack technologies.
    </p>
+   <p>I am actively looking for opportunities in software development where I can contribute and grow as a developer.</p>
 
   </div>
 
@@ -386,6 +514,46 @@ footer{
 </section>
 
 
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+ <h2>Technical Skills</h2>
+
+ <div class="skills-container">
+
+  <div class="skill-card">
+   <h3>Frontend</h3>
+   <p>React.js, HTML5, CSS3, Tailwind CSS, JavaScript</p>
+  </div>
+
+  <div class="skill-card">
+   <h3>Backend</h3>
+   <p>Node.js, Express.js, REST APIs, JWT Authentication, Socket.IO</p>
+  </div>
+
+  <div class="skill-card">
+   <h3>Database</h3>
+   <p>MongoDB, MySQL</p>
+  </div>
+
+  <div class="skill-card">
+   <h3>Programming</h3>
+   <p>Python, C++, JavaScript, PHP</p>
+  </div>
+
+  <div class="skill-card">
+   <h3>Tools</h3>
+   <p>Git, GitHub, Postman, VS Code</p>
+  </div>
+
+  <div class="skill-card">
+   <h3>Core Concepts</h3>
+   <p>Data Structures & Algorithms, OOP, DBMS, Basic NLP</p>
+  </div>
+
+ </div>
+
+</section>
 
 <!-- PROJECTS -->
 <section class="projects" id="projects">
@@ -630,7 +798,34 @@ function sendWhatsApp(e){
 
 </script>
 
+<script>// Navbar scroll effect
+window.addEventListener("scroll", function(){
+ const nav = document.querySelector("nav");
+ nav.classList.toggle("scrolled", window.scrollY > 50);
+});</script>
 
+
+<script>
+    function toggleMenu(){
+ const navLinks = document.getElementById("nav-links");
+ const menuToggle = document.getElementById("menu-toggle");
+
+ navLinks.classList.toggle("active");
+
+ // Icon change
+ if(navLinks.classList.contains("active")){
+  menuToggle.innerHTML = "✖";
+ } else {
+  menuToggle.innerHTML = "☰";
+ }
+}
+</script>
+
+<script>document.querySelectorAll("#nav-links a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.remove("active");
+  document.getElementById("menu-toggle").innerHTML = "☰";
+ });
+});</script>
 </body>
 </html>
-
